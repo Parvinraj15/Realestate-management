@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="crestGrad" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0a1f44"/>
+      <stop offset="100%" stop-color="#132f63"/>
+    </linearGradient>
+    <linearGradient id="goldGrad" x1="12" y1="10" x2="52" y2="54" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f7dc6f"/>
+      <stop offset="55%" stop-color="#d4af37"/>
+      <stop offset="100%" stop-color="#b8911f"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="url(#crestGrad)" stroke="url(#goldGrad)" stroke-width="2.5"/>
+  <path d="M22 16L26 11L32 15L38 11L42 16H22Z" fill="url(#goldGrad)"/>
+  <path d="M13 33L32 19L51 33" stroke="url(#goldGrad)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M19 31V49H45V31" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="28" y="37" width="8" height="12" rx="1.5" fill="url(#goldGrad)"/>
+  <rect x="22" y="34" width="4" height="4" rx="0.8" fill="#ffffff"/>
+  <rect x="38" y="34" width="4" height="4" rx="0.8" fill="#ffffff"/>
+  <path d="M14 52H50" stroke="url(#goldGrad)" stroke-width="2.2" stroke-linecap="round"/>
+</svg>

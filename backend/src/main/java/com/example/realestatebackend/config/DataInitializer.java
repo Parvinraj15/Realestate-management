@@ -1,0 +1,383 @@
+package com.example.realestatebackend.config;
+
+import com.example.realestatebackend.model.*;
+import com.example.realestatebackend.repository.*;
+import org.springframework.boot.CommandLineRunner;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.security.crypto.password.PasswordEncoder;
+
+import java.math.BigDecimal;
+import java.time.LocalDate;
+import java.time.LocalTime;
+import java.util.List;
+import java.util.Set;
+
+@Configuration
+public class DataInitializer {
+
+    @Bean
+    CommandLineRunner seedDatabase(
+            RoleRepository roleRepo,
+            UserRepository userRepo,
+            PropertyCategoryRepository categoryRepo,
+            PropertyRepository propertyRepo,
+            EnquiryRepository enquiryRepo,
+            AppointmentRepository appointmentRepo,
+            PasswordEncoder passwordEncoder) {
+        return args -> {
+            Role adminRole = roleRepo.findByName("ADMIN").orElseGet(() -> roleRepo.save(new Role("ADMIN")));
+            Role ownerRole = roleRepo.findByName("OWNER").orElseGet(() -> roleRepo.save(new Role("OWNER")));
+            Role buyerRole = roleRepo.findByName("BUYER").orElseGet(() -> roleRepo.save(new Role("BUYER")));
+
+            if (categoryRepo.count() == 0) {
+                categoryRepo.saveAll(List.of(
+                        new PropertyCategory("Apartments", "Modern urban apartments and penthouses", "building"),
+                        new PropertyCategory("Houses", "Independent family homes in residential neighborhoods", "house"),
+                        new PropertyCategory("Villas", "Luxury villas with private gardens and pools", "gem"),
+                        new PropertyCategory("Residential Land", "Prime plots ready for residential construction", "map"),
+                        new PropertyCategory("Commercial Buildings", "Multi-story commercial complexes and plazas", "briefcase"),
+                        new PropertyCategory("Shops", "High-visibility retail shops in commercial hubs", "shop"),
+                        new PropertyCategory("Office Spaces", "Ready-to-move corporate and coworking offices", "laptop")
+                ));
+            }
+
+            User admin = userRepo.findByUsername("admin").orElseGet(() -> {
+                User u = new User();
+                u.setUsername("admin");
+                u.setFullName("Platform Administrator");
+                u.setEmail("admin@crestviewrealty.com");
+                u.setPhone("+1-555-0100");
+                u.setPassword(passwordEncoder.encode("password123"));
+                u.setEnabled(true);
+                u.setRoles(Set.of(adminRole));
+                return userRepo.save(u);
+            });
+
+            User owner1 = userRepo.findByUsername("owner1").orElseGet(() -> {
+                User u = new User();
+                u.setUsername("owner1");
+                u.setFullName("Parvin Bavin (Chennai Estates)");
+                u.setEmail("parvinbavin145@gmail.com");
+                u.setPhone("+91 9025084941");
+                u.setPassword(passwordEncoder.encode("password123"));
+                u.setEnabled(true);
+                u.setRoles(Set.of(ownerRole));
+                return userRepo.save(u);
+            });
+
+            User owner2 = userRepo.findByUsername("owner2").orElseGet(() -> {
+                User u = new User();
+                u.setUsername("owner2");
+                u.setFullName("Sophia Sterling");
+                u.setEmail("owner2@crestviewrealty.com");
+                u.setPhone("+1-555-0188");
+                u.setPassword(passwordEncoder.encode("password123"));
+                u.setEnabled(true);
+                u.setRoles(Set.of(ownerRole));
+                return userRepo.save(u);
+            });
+
+            User buyer1 = userRepo.findByUsername("buyer1").orElseGet(() -> {
+                User u = new User();
+                u.setUsername("buyer1");
+                u.setFullName("Liam Mercer");
+                u.setEmail("buyer1@crestviewrealty.com");
+                u.setPhone("+1-555-0199");
+                u.setPassword(passwordEncoder.encode("password123"));
+                u.setEnabled(true);
+                u.setRoles(Set.of(buyerRole));
+                return userRepo.save(u);
+            });
+
+            if (propertyRepo.count() == 0) {
+                Property p1 = buildProperty(
+                        owner1,
+                        categoryRepo.findByNameIgnoreCase("Villas").orElse(null),
+                        "Marina Bay Luxury Waterfront Villa",
+                        "Architectural masterpiece featuring floor-to-ceiling ocean views, private infinity pool, smart home automation, landscaped courtyard, and chef's marble kitchen.",
+                        PropertyType.VILLA, TransactionType.BUY, new BigDecimal("1850000"),
+                        "420 Ocean Boulevard", "Miami", "Florida", "33139",
+                        5, 5, 4600.0,
+                        "Infinity Pool,Smart Home,Private Garage,Ocean View,24/7 Security,Home Theater",
+                        25.7617, -80.1918, true, true, PropertyStatus.APPROVED,
+                        List.of(
+                                "https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=1200&q=80",
+                                "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1200&q=80"
+                        )
+                );
+
+                Property p2 = buildProperty(
+                        owner1,
+                        categoryRepo.findByNameIgnoreCase("Apartments").orElse(null),
+                        "Skyline Tower Executive Penthouse",
+                        "Sunlit corner penthouse in the financial district with wrap-around terrace, concierge desk, rooftop fitness lounge, and direct metro connectivity.",
+                        PropertyType.APARTMENT, TransactionType.RENT, new BigDecimal("4200"),
+                        "880 Madison Avenue", "New York", "New York", "10021",
+                        3, 3, 2150.0,
+                        "Concierge,Fitness Center,Rooftop Lounge,Balcony,Central AC,Covered Parking",
+                        40.7711, -73.9640, true, true, PropertyStatus.APPROVED,
+                        List.of(
+                                "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=1200&q=80",
+                                "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=1200&q=80"
+                        )
+                );
+
+                Property p3 = buildProperty(
+                        owner2,
+                        categoryRepo.findByNameIgnoreCase("Houses").orElse(null),
+                        "Oakridge Modern Craftsman Family Home",
+                        "Warm timber-and-stone family residence nestled near top-rated schools, featuring hardwood floors, solar roof panels, and a spacious backyard deck.",
+                        PropertyType.HOUSE, TransactionType.BUY, new BigDecimal("745000"),
+                        "145 Oakridge Lane", "Austin", "Texas", "78704",
+                        4, 3, 2950.0,
+                        "Solar Panels,Backyard Deck,Two-Car Garage,Fireplace,Walk-in Closets",
+                        30.2500, -97.7500, true, true, PropertyStatus.APPROVED,
+                        List.of(
+                                "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80",
+                                "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=80"
+                        )
+                );
+
+                Property p4 = buildProperty(
+                        owner2,
+                        categoryRepo.findByNameIgnoreCase("Office Spaces").orElse(null),
+                        "Apex Tech Hub Grade-A Office Suite",
+                        "Turnkey corporate office floor with acoustic conference rooms, fiber internet backbone, reception lobby, and ergonomic workstations for 45+ staff.",
+                        PropertyType.OFFICE_SPACE, TransactionType.RENT, new BigDecimal("6800"),
+                        "500 Market Street, Suite 900", "San Francisco", "California", "94105",
+                        0, 4, 3800.0,
+                        "High-Speed Fiber,Conference Rooms,24/7 Access,Reception,Cafeteria,EV Charging",
+                        37.7897, -122.4000, true, false, PropertyStatus.APPROVED,
+                        List.of(
+                                "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=80",
+                                "https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1200&q=80"
+                        )
+                );
+
+                Property p5 = buildProperty(
+                        owner1,
+                        categoryRepo.findByNameIgnoreCase("Shops").orElse(null),
+                        "Harborwalk High-Street Retail Boutique",
+                        "Corner retail storefront with 28-foot glass frontage, high pedestrian footfall, dedicated storage room, and signage rights.",
+                        PropertyType.SHOP, TransactionType.RENT, new BigDecimal("3500"),
+                        "72 Promenade Walk", "Seattle", "Washington", "98101",
+                        0, 2, 1450.0,
+                        "Corner Frontage,Display Windows,Storage Room,HVAC,Security Cameras",
+                        47.6097, -122.3422, true, false, PropertyStatus.APPROVED,
+                        List.of(
+                                "https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1200&q=80"
+                        )
+                );
+
+                Property p6 = buildProperty(
+                        owner2,
+                        categoryRepo.findByNameIgnoreCase("Commercial Buildings").orElse(null),
+                        "Beacon Square Commercial Plaza",
+                        "Four-story LEED-certified commercial investment property with multi-tenant income history, basement parking, and dual passenger elevators.",
+                        PropertyType.COMMERCIAL_BUILDING, TransactionType.BUY, new BigDecimal("3250000"),
+                        "910 Congress Parkway", "Chicago", "Illinois", "60607",
+                        0, 10, 14200.0,
+                        "Dual Elevators,Basement Parking,Backup Generator,Fire Suppression,LEED Certified",
+                        41.8756, -87.6410, true, true, PropertyStatus.APPROVED,
+                        List.of(
+                                "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1200&q=80"
+                        )
+                );
+
+                Property p7 = buildProperty(
+                        owner1,
+                        categoryRepo.findByNameIgnoreCase("Residential Land").orElse(null),
+                        "Emerald Ridge Scenic Residential Plot",
+                        "Level, utility-ready residential land parcel with paved road access, municipal water hookup, and panoramic mountain views.",
+                        PropertyType.RESIDENTIAL_LAND, TransactionType.BUY, new BigDecimal("295000"),
+                        "Plot 18, Emerald Ridge", "Denver", "Colorado", "80202",
+                        0, 0, 8500.0,
+                        "Paved Road Access,Water & Power Ready,Gated Community,Mountain View",
+                        39.7392, -104.9903, true, true, PropertyStatus.APPROVED,
+                        List.of(
+                                "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1200&q=80"
+                        )
+                );
+
+                Property p8 = buildProperty(
+                        owner2,
+                        categoryRepo.findByNameIgnoreCase("Apartments").orElse(null),
+                        "Harborview Modern Loft Residence",
+                        "Newly listed waterfront loft with floor-to-ceiling windows, private balcony, and smart climate control.",
+                        PropertyType.APARTMENT, TransactionType.BUY, new BigDecimal("540000"),
+                        "215 Pier Avenue", "San Diego", "California", "92101",
+                        2, 2, 1380.0,
+                        "Ocean View,Smart Home,Gym,Covered Parking",
+                        32.7157, -117.1611, true, false, PropertyStatus.PENDING,
+                        List.of(
+                                "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=1200&q=80"
+                        )
+                );
+
+                // Chennai, Tamil Nadu Land & Property Listings
+                Property ch1 = buildProperty(
+                        owner1,
+                        categoryRepo.findByNameIgnoreCase("Residential Land").orElse(null),
+                        "OMR Sholinganallur Prime Residential Land",
+                        "CMDA & DTCP approved corner residential plot on Old Mahabalipuram Road (OMR) IT Corridor with 40-ft blacktop road, EB connection, and groundwater availability.",
+                        PropertyType.RESIDENTIAL_LAND, TransactionType.BUY, new BigDecimal("185000"),
+                        "Plot 42, Rajiv Gandhi Salai, Sholinganallur", "Chennai", "Tamil Nadu", "600119",
+                        0, 0, 4800.0,
+                        "CMDA Approved,40ft Blacktop Road,EB Power,Sweet Groundwater,Gated Layout",
+                        12.9010, 80.2279, true, true, PropertyStatus.APPROVED,
+                        List.of(
+                                "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1200&q=80",
+                                "https://images.unsplash.com/photo-1513584684374-8bab748fbf90?auto=format&fit=crop&w=1200&q=80"
+                        )
+                );
+
+                Property ch2 = buildProperty(
+                        owner2,
+                        categoryRepo.findByNameIgnoreCase("Residential Land").orElse(null),
+                        "ECR Neelankarai Coastal Villa Plot",
+                        "Premium beachside residential land parcel 400 meters from Neelankarai Beach on East Coast Road (ECR), ideal for luxury villa construction.",
+                        PropertyType.RESIDENTIAL_LAND, TransactionType.BUY, new BigDecimal("265000"),
+                        "Plot 9, Sea Breeze Avenue, Neelankarai, ECR", "Chennai", "Tamil Nadu", "600115",
+                        0, 0, 3600.0,
+                        "Near Beach,Compound Wall,CMDA Approved,24/7 Security,Avenue Trees",
+                        12.9492, 80.2584, true, true, PropertyStatus.APPROVED,
+                        List.of(
+                                "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80"
+                        )
+                );
+
+                Property ch3 = buildProperty(
+                        owner1,
+                        categoryRepo.findByNameIgnoreCase("Residential Land").orElse(null),
+                        "Tambaram West DTCP Residential Plot",
+                        "Ready-to-build residential land near Tambaram Railway Station and Outer Ring Road with clear patta title and street lighting.",
+                        PropertyType.RESIDENTIAL_LAND, TransactionType.BUY, new BigDecimal("78000"),
+                        "Plot 14, Mudichur Road, Tambaram West", "Chennai", "Tamil Nadu", "600045",
+                        0, 0, 2400.0,
+                        "Clear Patta Title,Street Lights,Metro & Rail Access,Drainage Ready",
+                        12.9249, 80.1000, true, false, PropertyStatus.APPROVED,
+                        List.of(
+                                "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1200&q=80"
+                        )
+                );
+
+                Property ch4 = buildProperty(
+                        owner2,
+                        categoryRepo.findByNameIgnoreCase("Villas").orElse(null),
+                        "Anna Nagar West Independent Luxury Villa",
+                        "Spacious 4-bedroom Vaastu-compliant independent villa with teakwood interiors, covered car parking, and rooftop terrace garden.",
+                        PropertyType.VILLA, TransactionType.BUY, new BigDecimal("410000"),
+                        "28 Second Avenue, Anna Nagar West", "Chennai", "Tamil Nadu", "600040",
+                        4, 4, 3400.0,
+                        "Vaastu Compliant,Covered Parking,Terrace Garden,Power Backup,Modular Kitchen",
+                        13.0850, 80.2101, true, false, PropertyStatus.APPROVED,
+                        List.of(
+                                "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80"
+                        )
+                );
+
+                Property ch5 = buildProperty(
+                        owner1,
+                        categoryRepo.findByNameIgnoreCase("Office Spaces").orElse(null),
+                        "Guindy IT Park Grade-A Office Floor",
+                        "Furnished commercial office space adjacent to Guindy Metro Station with conference rooms, central AC, and 100% DG backup.",
+                        PropertyType.OFFICE_SPACE, TransactionType.RENT, new BigDecimal("3200"),
+                        "112 Mount Road, Guindy Industrial Estate", "Chennai", "Tamil Nadu", "600032",
+                        0, 3, 3500.0,
+                        "Metro Adjacent,100% Power Backup,Central AC,Conference Rooms,Basement Parking",
+                        13.0067, 80.2206, true, false, PropertyStatus.APPROVED,
+                        List.of(
+                                "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=80"
+                        )
+                );
+
+                Property ch6 = buildProperty(
+                        owner1,
+                        categoryRepo.findByNameIgnoreCase("Villas").orElse(null),
+                        "ECR Palavakkam Sea-View Rental Villa",
+                        "Fully furnished 4-bedroom coastal rental villa with private lawn, pool deck, modular kitchen, and 24/7 gated security on East Coast Road.",
+                        PropertyType.VILLA, TransactionType.RENT, new BigDecimal("85000"),
+                        "18 Coastal Palms Lane, Palavakkam, ECR", "Chennai", "Tamil Nadu", "600041",
+                        4, 4, 3800.0,
+                        "Private Pool,Lawn Garden,Sea Breeze,24/7 Security,Furnished,Covered Parking",
+                        12.9615, 80.2591, true, true, PropertyStatus.APPROVED,
+                        List.of(
+                                "https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=1200&q=80"
+                        )
+                );
+
+                List<Property> savedProps = propertyRepo.saveAll(List.of(p1, p2, p3, p4, p5, p6, p7, p8, ch1, ch2, ch3, ch4, ch5, ch6));
+
+                Enquiry e1 = new Enquiry();
+                e1.setProperty(savedProps.get(0));
+                e1.setBuyer(buyer1);
+                e1.setName(buyer1.getFullName());
+                e1.setEmail(buyer1.getEmail());
+                e1.setPhone(buyer1.getPhone());
+                e1.setMessage("Hello, is the Marina Bay Villa available for a private walkthrough this weekend?");
+                e1.setStatus(EnquiryStatus.NEW);
+                enquiryRepo.save(e1);
+
+                Appointment a1 = new Appointment();
+                a1.setProperty(savedProps.get(2));
+                a1.setBuyer(buyer1);
+                a1.setAppointmentDate(LocalDate.now().plusDays(3));
+                a1.setAppointmentTime(LocalTime.of(11, 0));
+                a1.setNotes("Interested in checking the backyard and solar system details.");
+                a1.setStatus(AppointmentStatus.PENDING);
+                appointmentRepo.save(a1);
+            }
+        };
+    }
+
+    private Property buildProperty(
+            User owner,
+            PropertyCategory category,
+            String title,
+            String description,
+            PropertyType type,
+            TransactionType txType,
+            BigDecimal price,
+            String address,
+            String city,
+            String state,
+            String pinCode,
+            int bedrooms,
+            int bathrooms,
+            double areaSqft,
+            String amenities,
+            double lat,
+            double lng,
+            boolean available,
+            boolean featured,
+            PropertyStatus status,
+            List<String> imageUrls) {
+        Property p = new Property();
+        p.setOwner(owner);
+        p.setCategory(category);
+        p.setTitle(title);
+        p.setDescription(description);
+        p.setPropertyType(type);
+        p.setTransactionType(txType);
+        p.setPrice(price);
+        p.setAddress(address);
+        p.setCity(city);
+        p.setState(state);
+        p.setPinCode(pinCode);
+        p.setBedrooms(bedrooms);
+        p.setBathrooms(bathrooms);
+        p.setAreaSqft(areaSqft);
+        p.setAmenities(amenities);
+        p.setLatitude(lat);
+        p.setLongitude(lng);
+        p.setAvailable(available);
+        p.setFeatured(featured);
+        p.setStatus(status);
+        int order = 0;
+        for (String url : imageUrls) {
+            p.getImages().add(new PropertyImage(p, url, order++));
+        }
+        return p;
+    }
+}

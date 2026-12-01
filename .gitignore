@@ -1,0 +1,27 @@
+# Maven / Java
+target/
+backend/target/
+backend/uploads/
+backend/data/
+backend/generated-pdfs/
+!.mvn/wrapper/maven-wrapper.jar
+**/logs/
+*.class
+*.jar
+*.war
+*.ear
+*.iml
+.idea/
+*.project
+*.classpath
+
+# Node / React
+node_modules/
+build/
+.dist/
+*.log
+.env
+
+# OS files
+Thumbs.db
+.DS_Store
