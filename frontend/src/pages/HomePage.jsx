@@ -39,6 +39,7 @@ const HomePage = () => {
   const [categories, setCategories] = useState([]);
   const [allProperties, setAllProperties] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [apiError, setApiError] = useState('');
   const [animationsPaused, setAnimationsPaused] = useState(false);
   const [activeShowcaseTab, setActiveShowcaseTab] = useState('rental-villa');
 
@@ -50,8 +51,9 @@ const HomePage = () => {
     maxPrice: '',
   });
 
-  useEffect(() => {
-    let active = true;
+  const loadHomeData = React.useCallback(() => {
+    setLoading(true);
+    setApiError('');
     Promise.all([
       api.get('/properties/featured'),
       api.get('/properties/recent'),
@@ -59,20 +61,22 @@ const HomePage = () => {
       api.get('/properties'),
     ])
       .then(([featRes, recRes, catRes, allRes]) => {
-        if (!active) return;
         setFeatured(featRes.data);
         setRecent(recRes.data);
         setCategories(catRes.data);
         setAllProperties(allRes.data);
       })
-      .catch(() => {})
+      .catch(() => {
+        setApiError('Backend server is waking up or unreachable. Click Retry to load properties & categories.');
+      })
       .finally(() => {
-        if (active) setLoading(false);
+        setLoading(false);
       });
-    return () => {
-      active = false;
-    };
   }, []);
+
+  useEffect(() => {
+    loadHomeData();
+  }, [loadHomeData]);
 
   useEffect(() => {
     const elements = document.querySelectorAll('.reveal-card');
@@ -266,6 +270,14 @@ const HomePage = () => {
       {/* Property Categories */}
       <section className="py-5 bg-white border-bottom">
         <div className="container">
+          {apiError && (
+            <div className="alert alert-warning d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4" role="alert">
+              <span>{apiError}</span>
+              <button type="button" className="btn btn-navy btn-sm" onClick={loadHomeData}>
+                Retry Now
+              </button>
+            </div>
+          )}
           <div className="d-flex flex-wrap justify-content-between align-items-end mb-4 gap-2">
             <div>
               <span className="text-uppercase small fw-bold text-gold">Browse by Category</span>

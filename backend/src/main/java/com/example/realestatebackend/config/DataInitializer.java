@@ -307,7 +307,102 @@ public class DataInitializer {
                         )
                 );
 
-                List<Property> savedProps = propertyRepo.saveAll(List.of(p1, p2, p3, p4, p5, p6, p7, p8, ch1, ch2, ch3, ch4, ch5, ch6));
+                // Additional Datasets ensuring EVERY category has both BUY and RENT listings
+                Property catAptBuy = buildProperty(
+                        owner1,
+                        categoryRepo.findByNameIgnoreCase("Apartments").orElse(null),
+                        "Adyar Riverfront Luxury 3BHK Apartment",
+                        "Corner 3BHK apartment overlooking Adyar Estuary with Italian marble flooring, modular kitchen, club house, and EV charging.",
+                        PropertyType.APARTMENT, TransactionType.BUY, new BigDecimal("14500000"),
+                        "14 Boat Club Road, Adyar", "Chennai", "Tamil Nadu", "600020",
+                        3, 3, 1950.0,
+                        "River View,Club House,Swimming Pool,EV Charging,24/7 Security,Lift",
+                        13.0064, 80.2575, true, true, PropertyStatus.APPROVED,
+                        List.of(
+                                "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=1200&q=80"
+                        )
+                );
+
+                Property catHouseRent = buildProperty(
+                        owner2,
+                        categoryRepo.findByNameIgnoreCase("Houses").orElse(null),
+                        "Velachery Garden Independent Family House",
+                        "Peaceful 3-bedroom independent house for rent with private porch, rainwater harvesting, covered parking, and proximity to Phoenix MarketCity.",
+                        PropertyType.HOUSE, TransactionType.RENT, new BigDecimal("42000"),
+                        "22 Bypass Road, Velachery", "Chennai", "Tamil Nadu", "600042",
+                        3, 3, 2100.0,
+                        "Private Garden,Covered Parking,Rainwater Harvesting,Semi-Furnished,Power Backup",
+                        12.9815, 80.2180, true, false, PropertyStatus.APPROVED,
+                        List.of(
+                                "https://images.unsplash.com/photo-1568605114967-8130f3a36994?auto=format&fit=crop&w=1200&q=80"
+                        )
+                );
+
+                Property catLandRent = buildProperty(
+                        owner1,
+                        categoryRepo.findByNameIgnoreCase("Residential Land").orElse(null),
+                        "Porur Highway Commercial-Use Lease Land",
+                        "Level open land parcel available on long-term lease near Porur Junction, ideal for nursery, EV hub, or modular parking yard.",
+                        PropertyType.RESIDENTIAL_LAND, TransactionType.RENT, new BigDecimal("55000"),
+                        "Plot 7, Mount Poonamallee Road, Porur", "Chennai", "Tamil Nadu", "600116",
+                        0, 0, 6000.0,
+                        "Main Road Access,EB 3-Phase Connection,Compound Gate,Water Borewell",
+                        13.0382, 80.1565, true, false, PropertyStatus.APPROVED,
+                        List.of(
+                                "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1200&q=80"
+                        )
+                );
+
+                Property catCommRent = buildProperty(
+                        owner2,
+                        categoryRepo.findByNameIgnoreCase("Commercial Buildings").orElse(null),
+                        "T. Nagar Sterling Commercial Tower (Full Floor)",
+                        "Prime commercial building floor on Usman Road with glass facade, central HVAC, fire safety compliance, and high retail visibility.",
+                        PropertyType.COMMERCIAL_BUILDING, TransactionType.RENT, new BigDecimal("225000"),
+                        "94 Usman Road, T. Nagar", "Chennai", "Tamil Nadu", "600017",
+                        0, 6, 7500.0,
+                        "Glass Facade,Central HVAC,Dual Elevators,100% DG Backup,Basement Parking",
+                        13.0418, 80.2341, true, false, PropertyStatus.APPROVED,
+                        List.of(
+                                "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1200&q=80"
+                        )
+                );
+
+                Property catShopBuy = buildProperty(
+                        owner1,
+                        categoryRepo.findByNameIgnoreCase("Shops").orElse(null),
+                        "Nungambakkam High Road Boutique Shop",
+                        "Freehold ground-floor retail showroom on Nungambakkam High Road with dedicated customer parking and high footfall.",
+                        PropertyType.SHOP, TransactionType.BUY, new BigDecimal("18500000"),
+                        "56 Nungambakkam High Road", "Chennai", "Tamil Nadu", "600034",
+                        0, 2, 1650.0,
+                        "Ground Floor Frontage,Customer Parking,3-Phase Power,CCTV Ready",
+                        13.0604, 80.2496, true, false, PropertyStatus.APPROVED,
+                        List.of(
+                                "https://images.unsplash.com/photo-1555529669-e69e7aa0ba9a?auto=format&fit=crop&w=1200&q=80"
+                        )
+                );
+
+                Property catOfficeBuy = buildProperty(
+                        owner2,
+                        categoryRepo.findByNameIgnoreCase("Office Spaces").orElse(null),
+                        "Tidel Park Corridor Ownership Office Suite",
+                        "Grade-A commercial office space for outright purchase in Taramani IT corridor with boardroom, cafeteria, and metro access.",
+                        PropertyType.OFFICE_SPACE, TransactionType.BUY, new BigDecimal("24000000"),
+                        "19 Taramani Link Road", "Chennai", "Tamil Nadu", "600113",
+                        0, 4, 4100.0,
+                        "Grade-A Building,Conference Room,Metro Connectivity,24/7 Security,EV Charging",
+                        12.9863, 80.2432, true, false, PropertyStatus.APPROVED,
+                        List.of(
+                                "https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1200&q=80"
+                        )
+                );
+
+                List<Property> savedProps = propertyRepo.saveAll(List.of(
+                        p1, p2, p3, p4, p5, p6, p7, p8,
+                        ch1, ch2, ch3, ch4, ch5, ch6,
+                        catAptBuy, catHouseRent, catLandRent, catCommRent, catShopBuy, catOfficeBuy
+                ));
 
                 Enquiry e1 = new Enquiry();
                 e1.setProperty(savedProps.get(0));

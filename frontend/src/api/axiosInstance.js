@@ -1,10 +1,29 @@
 import axios from 'axios';
 
-export const API_BASE_URL = process.env.REACT_APP_API_URL || '/api';
-export const BACKEND_BASE_URL = process.env.REACT_APP_BACKEND_URL || '';
+const isLocalHost =
+  typeof window !== 'undefined' &&
+  (window.location.hostname === 'localhost' ||
+    window.location.hostname === '127.0.0.1' ||
+    window.location.hostname.startsWith('10.') ||
+    window.location.hostname.startsWith('192.168.'));
+
+const isVercelHost =
+  typeof window !== 'undefined' &&
+  window.location.hostname.endsWith('.vercel.app');
+
+const RENDER_URL = 'https://crestview-realty.onrender.com';
+
+export const API_BASE_URL =
+  process.env.REACT_APP_API_URL ||
+  (isVercelHost && !isLocalHost ? `${RENDER_URL}/api` : '/api');
+
+export const BACKEND_BASE_URL =
+  process.env.REACT_APP_BACKEND_URL ||
+  (isVercelHost && !isLocalHost ? RENDER_URL : '');
 
 const api = axios.create({
   baseURL: API_BASE_URL,
+  timeout: 70000,
 });
 
 api.interceptors.request.use((config) => {

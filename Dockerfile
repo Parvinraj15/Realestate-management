@@ -16,9 +16,9 @@ COPY backend/src ./src
 COPY --from=frontend-build /frontend/build ./src/main/resources/static
 RUN ./mvnw package -DskipTests -B
 
-# Stage 3: Runtime
+# Stage 3: Runtime (tuned for Render 512MB Free Tier)
 FROM eclipse-temurin:21-jre
 WORKDIR /app
 COPY --from=backend-build /backend/target/*.jar app.jar
 EXPOSE 8080
-ENTRYPOINT ["java", "-jar", "app.jar"]
+ENTRYPOINT ["java", "-XX:+UseSerialGC", "-Xms128m", "-Xmx320m", "-XX:MaxMetaspaceSize=160m", "-jar", "app.jar"]

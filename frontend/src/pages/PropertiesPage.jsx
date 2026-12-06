@@ -2,13 +2,14 @@ import React, { useEffect, useState, useCallback } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import api, { formatCurrency } from '../api/axiosInstance';
 import PropertyCard from '../components/PropertyCard';
-import PropertySearchBar from '../components/PropertySearchBar';
+import PropertySearchBar, { PROPERTY_TYPES } from '../components/PropertySearchBar';
 import GoogleMapView from '../components/GoogleMapView';
 
 const PropertiesPage = ({ mode }) => {
   const [searchParams, setSearchParams] = useSearchParams();
   const [properties, setProperties] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [apiError, setApiError] = useState('');
   const [showMap, setShowMap] = useState(true);
   const [visitProperty, setVisitProperty] = useState(null);
 
@@ -24,6 +25,7 @@ const PropertiesPage = ({ mode }) => {
 
   const fetchProperties = useCallback(async (activeFilters) => {
     setLoading(true);
+    setApiError('');
     try {
       const params = {};
       if (activeFilters.location) params.location = activeFilters.location;
@@ -38,6 +40,7 @@ const PropertiesPage = ({ mode }) => {
       setProperties(data);
     } catch {
       setProperties([]);
+      setApiError('Backend server is waking up or unreachable. Click Retry to load live listings.');
     } finally {
       setLoading(false);
     }
@@ -95,6 +98,19 @@ const PropertiesPage = ({ mode }) => {
     fetchProperties(next);
   };
 
+  const handleCategoryPill = (typeValue) => {
+    const next = { ...filters, type: typeValue };
+    setFilters(next);
+    const nextParams = new URLSearchParams(searchParams);
+    if (typeValue) {
+      nextParams.set('type', typeValue);
+    } else {
+      nextParams.delete('type');
+    }
+    setSearchParams(nextParams);
+    fetchProperties(next);
+  };
+
   const pageTitle =
     mode === 'BUY'
       ? 'Properties & Land for Sale'
@@ -128,6 +144,22 @@ const PropertiesPage = ({ mode }) => {
       </section>
 
       <div className="container pb-5">
+        {/* Category Quick Filter Pills */}
+        <div className="d-flex flex-wrap gap-2 mb-3 ai-enter" role="group" aria-label="Filter by property category">
+          {PROPERTY_TYPES.map((pt) => (
+            <button
+              key={pt.value || 'ALL'}
+              type="button"
+              className={`btn btn-sm rounded-pill px-3 ${
+                filters.type === pt.value ? 'btn-navy text-gold fw-bold' : 'btn-outline-navy bg-white'
+              }`}
+              onClick={() => handleCategoryPill(pt.value)}
+            >
+              {pt.label}
+            </button>
+          ))}
+        </div>
+
         <div className="mb-4 ai-enter ai-enter-delay-1">
           <PropertySearchBar
             filters={filters}
@@ -137,6 +169,15 @@ const PropertiesPage = ({ mode }) => {
             hideTransaction={Boolean(mode)}
           />
         </div>
+
+        {apiError && (
+          <div className="alert alert-warning d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4" role="alert">
+            <span>{apiError}</span>
+            <button type="button" className="btn btn-navy btn-sm" onClick={() => fetchProperties(filters)}>
+              Retry Now
+            </button>
+          </div>
+        )}
 
         <div className="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
           <div className="d-flex align-items-center gap-2">
