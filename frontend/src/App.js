@@ -6,6 +6,7 @@ import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import ProtectedRoute from './components/ProtectedRoute';
 import AiBackgroundVideo from './components/AiBackgroundVideo';
+import AiVoiceAssistant from './components/AiVoiceAssistant';
 
 import HomePage from './pages/HomePage';
 import AboutPage from './pages/AboutPage';
@@ -84,6 +85,7 @@ function App() {
             </main>
             <Footer />
           </div>
+          <AiVoiceAssistant />
         </Router>
       </CompareProvider>
     </AuthProvider>
