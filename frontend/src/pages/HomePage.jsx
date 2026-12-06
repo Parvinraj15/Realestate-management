@@ -76,8 +76,9 @@ const HomePage = () => {
 
   useEffect(() => {
     const elements = document.querySelectorAll('.reveal-card');
+    const showAll = () => elements.forEach((el) => el.classList.add('is-visible'));
     if (!elements.length || typeof IntersectionObserver === 'undefined') {
-      elements.forEach((el) => el.classList.add('is-visible'));
+      showAll();
       return;
     }
 
@@ -90,12 +91,16 @@ const HomePage = () => {
           }
         });
       },
-      { threshold: 0.12 }
+      { threshold: 0.01 }
     );
 
     elements.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
-  }, [featured, recent, categories]);
+    const safetyTimer = setTimeout(showAll, 700);
+    return () => {
+      clearTimeout(safetyTimer);
+      observer.disconnect();
+    };
+  }, [featured, recent, categories, loading]);
 
   const handleFilterChange = (e) => {
     setFilters({ ...filters, [e.target.name]: e.target.value });
