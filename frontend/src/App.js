@@ -5,6 +5,7 @@ import { CompareProvider } from './context/CompareContext';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import ProtectedRoute from './components/ProtectedRoute';
+import AiBackgroundVideo from './components/AiBackgroundVideo';
 
 import HomePage from './pages/HomePage';
 import AboutPage from './pages/AboutPage';
@@ -75,6 +76,7 @@ function App() {
     <AuthProvider>
       <CompareProvider>
         <Router>
+          <AiBackgroundVideo />
           <div className="app-shell">
             <Navbar />
             <main className="app-main">

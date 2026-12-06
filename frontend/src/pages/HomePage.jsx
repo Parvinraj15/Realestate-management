@@ -204,7 +204,7 @@ const HomePage = () => {
       </section>
 
       {/* AI Guided Video Tour & Voice-Over */}
-      <section className="py-5 bg-white border-bottom">
+      <section className="py-5 glass-section border-bottom">
         <div className="container">
           <div className="d-flex flex-wrap justify-content-between align-items-end mb-4 gap-2">
             <div>
@@ -221,7 +221,7 @@ const HomePage = () => {
 
       {/* 3D Moving Property Showcase */}
       {allProperties.length > 0 && (
-        <section className="py-5 border-bottom bg-light">
+        <section className="py-5 border-bottom glass-section-soft">
           <div className="container">
             <div className="d-flex flex-wrap justify-content-between align-items-end mb-2 gap-2">
               <div>
@@ -268,7 +268,7 @@ const HomePage = () => {
       )}
 
       {/* Property Categories */}
-      <section className="py-5 bg-white border-bottom">
+      <section className="py-5 glass-section border-bottom">
         <div className="container">
           {apiError && (
             <div className="alert alert-warning d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4" role="alert">
@@ -424,7 +424,7 @@ const HomePage = () => {
       </section>
 
       {/* Featured Properties */}
-      <section className="py-5 bg-white border-top">
+      <section className="py-5 glass-section border-top">
         <div className="container">
           <div className="d-flex flex-wrap justify-content-between align-items-end mb-4 gap-2">
             <div>
@@ -455,7 +455,7 @@ const HomePage = () => {
       </section>
 
       {/* Recently Added Properties */}
-      <section className="py-5 border-top border-bottom">
+      <section className="py-5 border-top border-bottom glass-section-soft">
         <div className="container">
           <div className="d-flex flex-wrap justify-content-between align-items-end mb-4 gap-2">
             <div>
@@ -486,7 +486,7 @@ const HomePage = () => {
       </section>
 
       {/* Interactive Google Maps Section */}
-      <section className="py-5 bg-white">
+      <section className="py-5 glass-section">
         <div className="container">
           <div className="row align-items-center g-4">
             <div className="col-lg-5 reveal-card">

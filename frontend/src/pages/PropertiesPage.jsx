@@ -143,7 +143,7 @@ const PropertiesPage = ({ mode }) => {
         </div>
       </section>
 
-      <div className="container pb-5">
+      <div className="container pb-5 glass-section rounded-4 p-4 mb-4">
         {/* Category Quick Filter Pills */}
         <div className="d-flex flex-wrap gap-2 mb-3 ai-enter" role="group" aria-label="Filter by property category">
           {PROPERTY_TYPES.map((pt) => (
