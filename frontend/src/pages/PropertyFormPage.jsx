@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import api, { resolveImageUrl } from '../api/axiosInstance';
+import { fetchCategoriesCatalog } from '../api/catalogApi';
 import { PROPERTY_TYPES } from '../components/PropertySearchBar';
 import GoogleMapView from '../components/GoogleMapView';
 
@@ -38,7 +39,7 @@ const PropertyFormPage = () => {
   });
 
   useEffect(() => {
-    api.get('/categories').then((res) => setCategories(res.data)).catch(() => {});
+    fetchCategoriesCatalog().then((res) => setCategories(res.data));
 
     if (isEdit) {
       api

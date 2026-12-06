@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import api, { formatCurrency, resolveImageUrl } from '../api/axiosInstance';
+import { formatCurrency, resolveImageUrl } from '../api/axiosInstance';
+import { fetchHomeCatalog } from '../api/catalogApi';
 import PropertyCard from '../components/PropertyCard';
 import PropertySearchBar from '../components/PropertySearchBar';
 import GoogleMapView from '../components/GoogleMapView';
@@ -51,23 +52,18 @@ const HomePage = () => {
     maxPrice: '',
   });
 
-  const loadHomeData = React.useCallback(() => {
+  const loadHomeData = React.useCallback((retryLive = false) => {
     setLoading(true);
     setApiError('');
-    Promise.all([
-      api.get('/properties/featured'),
-      api.get('/properties/recent'),
-      api.get('/categories'),
-      api.get('/properties'),
-    ])
-      .then(([featRes, recRes, catRes, allRes]) => {
-        setFeatured(featRes.data);
-        setRecent(recRes.data);
-        setCategories(catRes.data);
-        setAllProperties(allRes.data);
-      })
-      .catch(() => {
-        setApiError('Backend server is waking up or unreachable. Click Retry to load properties & categories.');
+    fetchHomeCatalog({ retryLive })
+      .then((res) => {
+        setFeatured(res.featured);
+        setRecent(res.recent);
+        setCategories(res.categories);
+        setAllProperties(res.allProperties);
+        if (res.fromFallback) {
+          setApiError('Showing offline verified portfolio snapshot while the live server wakes up.');
+        }
       })
       .finally(() => {
         setLoading(false);
@@ -111,7 +107,12 @@ const HomePage = () => {
     if (filters.type) params.set('type', filters.type);
     if (filters.bedrooms) params.set('bedrooms', filters.bedrooms);
     if (filters.maxPrice) params.set('maxPrice', filters.maxPrice);
-    const basePath = filters.transaction === 'RENT' ? '/rent' : '/buy';
+    const basePath =
+      filters.transaction === 'RENT'
+        ? '/rent'
+        : filters.transaction === 'BUY'
+        ? '/buy'
+        : '/properties';
     if (filters.transaction) params.set('transaction', filters.transaction);
     navigate(`${basePath}?${params.toString()}`);
   };
@@ -271,10 +272,10 @@ const HomePage = () => {
       <section className="py-5 glass-section border-bottom">
         <div className="container">
           {apiError && (
-            <div className="alert alert-warning d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4" role="alert">
+            <div className="alert alert-info d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4" role="status">
               <span>{apiError}</span>
-              <button type="button" className="btn btn-navy btn-sm" onClick={loadHomeData}>
-                Retry Now
+              <button type="button" className="btn btn-navy btn-sm" onClick={() => loadHomeData(true)}>
+                Sync Live
               </button>
             </div>
           )}
@@ -283,7 +284,7 @@ const HomePage = () => {
               <span className="text-uppercase small fw-bold text-gold">Browse by Category</span>
               <h2 className="fw-bold text-navy mb-0">Property Categories</h2>
             </div>
-            <Link to="/buy" className="btn btn-outline-navy btn-sm">
+            <Link to="/properties" className="btn btn-outline-navy btn-sm">
               View All Listings
             </Link>
           </div>
@@ -295,7 +296,7 @@ const HomePage = () => {
               return (
                 <div className="col reveal-card" key={cat.id}>
                   <Link
-                    to={typeParam ? `/buy?type=${typeParam}` : '/buy'}
+                    to={typeParam ? `/properties?type=${typeParam}` : '/properties'}
                     className="category-card"
                   >
                     <div className="category-icon">

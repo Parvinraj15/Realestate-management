@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
-import api, { formatCurrency } from '../api/axiosInstance';
+import { formatCurrency } from '../api/axiosInstance';
+import { fetchPropertyByIdCatalog, searchPropertiesCatalog } from '../api/catalogApi';
 
 const QUICK_PROMPTS = [
   'Read this property details',
@@ -93,7 +94,7 @@ const AiVoiceAssistant = () => {
         lower.includes('explain'))
     ) {
       try {
-        const { data: p } = await api.get(`/properties/${propMatch[1]}`);
+        const { data: p } = await fetchPropertyByIdCatalog(propMatch[1]);
         const priceStr = formatCurrency(p.price, p.transactionType);
         const reply = `${p.title} is a ${p.propertyTypeLabel} for ${p.transactionType.toLowerCase()} in ${p.address}, ${p.city}, ${p.state}. Priced at ${priceStr}, covering ${p.areaSqft} square feet. Amenities include ${p.amenities || 'standard utilities'}.`;
         addReply(reply);
@@ -182,11 +183,12 @@ const AiVoiceAssistant = () => {
 
     if (Object.keys(params).length > 0 || lower.includes('show') || lower.includes('find') || lower.includes('search')) {
       try {
-        const { data } = await api.get('/properties/search', { params });
+        const { data } = await searchPropertiesCatalog(params);
         const query = new URLSearchParams();
         if (params.location) query.set('location', params.location);
         if (params.type) query.set('type', params.type);
-        const routeBase = params.transaction === 'RENT' ? '/rent' : '/buy';
+        const routeBase =
+          params.transaction === 'RENT' ? '/rent' : params.transaction === 'BUY' ? '/buy' : '/properties';
         navigate(`${routeBase}${query.toString() ? `?${query.toString()}` : ''}`);
 
         if (data.length === 0) {

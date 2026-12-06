@@ -1,6 +1,7 @@
 import React, { useEffect, useState, useCallback } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import api, { formatCurrency } from '../api/axiosInstance';
+import { formatCurrency } from '../api/axiosInstance';
+import { searchPropertiesCatalog } from '../api/catalogApi';
 import PropertyCard from '../components/PropertyCard';
 import PropertySearchBar, { PROPERTY_TYPES } from '../components/PropertySearchBar';
 import GoogleMapView from '../components/GoogleMapView';
@@ -16,6 +17,7 @@ const PropertiesPage = ({ mode }) => {
   const [filters, setFilters] = useState({
     location: searchParams.get('location') || '',
     type: searchParams.get('type') || '',
+    categoryId: searchParams.get('categoryId') || '',
     transaction: mode || searchParams.get('transaction') || '',
     bedrooms: searchParams.get('bedrooms') || '',
     minPrice: searchParams.get('minPrice') || '',
@@ -23,24 +25,25 @@ const PropertiesPage = ({ mode }) => {
     sort: searchParams.get('sort') || 'newest',
   });
 
-  const fetchProperties = useCallback(async (activeFilters) => {
+  const fetchProperties = useCallback(async (activeFilters, retryLive = false) => {
     setLoading(true);
     setApiError('');
     try {
       const params = {};
       if (activeFilters.location) params.location = activeFilters.location;
       if (activeFilters.type) params.type = activeFilters.type;
+      if (activeFilters.categoryId) params.categoryId = activeFilters.categoryId;
       if (activeFilters.transaction) params.transaction = activeFilters.transaction;
       if (activeFilters.bedrooms) params.bedrooms = activeFilters.bedrooms;
       if (activeFilters.minPrice) params.minPrice = activeFilters.minPrice;
       if (activeFilters.maxPrice) params.maxPrice = activeFilters.maxPrice;
       if (activeFilters.sort) params.sort = activeFilters.sort;
 
-      const { data } = await api.get('/properties/search', { params });
-      setProperties(data);
-    } catch {
-      setProperties([]);
-      setApiError('Backend server is waking up or unreachable. Click Retry to load live listings.');
+      const res = await searchPropertiesCatalog(params, { retryLive });
+      setProperties(res.data);
+      if (res.fromFallback) {
+        setApiError('Showing offline verified portfolio listings while the live server wakes up.');
+      }
     } finally {
       setLoading(false);
     }
@@ -51,6 +54,7 @@ const PropertiesPage = ({ mode }) => {
       transaction: mode || searchParams.get('transaction') || '',
       location: searchParams.get('location') || '',
       type: searchParams.get('type') || '',
+      categoryId: searchParams.get('categoryId') || '',
       bedrooms: searchParams.get('bedrooms') || '',
       minPrice: searchParams.get('minPrice') || '',
       maxPrice: searchParams.get('maxPrice') || '',
@@ -81,6 +85,7 @@ const PropertiesPage = ({ mode }) => {
     const resetFilters = {
       location: '',
       type: '',
+      categoryId: '',
       transaction: mode || '',
       bedrooms: '',
       minPrice: '',
@@ -99,9 +104,10 @@ const PropertiesPage = ({ mode }) => {
   };
 
   const handleCategoryPill = (typeValue) => {
-    const next = { ...filters, type: typeValue };
+    const next = { ...filters, type: typeValue, categoryId: '' };
     setFilters(next);
     const nextParams = new URLSearchParams(searchParams);
+    nextParams.delete('categoryId');
     if (typeValue) {
       nextParams.set('type', typeValue);
     } else {
@@ -171,10 +177,10 @@ const PropertiesPage = ({ mode }) => {
         </div>
 
         {apiError && (
-          <div className="alert alert-warning d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4" role="alert">
+          <div className="alert alert-info d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4" role="status">
             <span>{apiError}</span>
-            <button type="button" className="btn btn-navy btn-sm" onClick={() => fetchProperties(filters)}>
-              Retry Now
+            <button type="button" className="btn btn-navy btn-sm" onClick={() => fetchProperties(filters, true)}>
+              Sync Live
             </button>
           </div>
         )}

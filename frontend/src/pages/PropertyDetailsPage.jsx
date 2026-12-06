@@ -1,6 +1,7 @@
 import React, { useContext, useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import api, { BACKEND_BASE_URL, formatCurrency, resolveImageUrl } from '../api/axiosInstance';
+import { fetchPropertyByIdCatalog } from '../api/catalogApi';
 import { AuthContext } from '../context/AuthContext';
 import GoogleMapView from '../components/GoogleMapView';
 import ShareButton from '../components/ShareButton';
@@ -46,8 +47,8 @@ const PropertyDetailsPage = () => {
 
   useEffect(() => {
     setLoading(true);
-    api
-      .get(`/properties/${id}`)
+    setError('');
+    fetchPropertyByIdCatalog(id)
       .then((res) => {
         setProperty(res.data);
         setActiveImg(0);
