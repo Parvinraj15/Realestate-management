@@ -398,10 +398,223 @@ public class DataInitializer {
                         )
                 );
 
+                // --- Additional Apartments (to reach 6+ approved) ---
+                Property apt3 = buildProperty(owner1, categoryRepo.findByNameIgnoreCase("Apartments").orElse(null),
+                        "Besant Nagar Sea-Breeze 3BHK Flat",
+                        "Airy 3BHK residence 500m from Elliot's Beach with modular kitchen, lift, and covered parking.",
+                        PropertyType.APARTMENT, TransactionType.BUY, new BigDecimal("12800000"),
+                        "12 4th Main Road, Besant Nagar", "Chennai", "Tamil Nadu", "600090",
+                        3, 3, 1720.0, "Near Beach,Covered Parking,Lift,Power Backup,24/7 Security",
+                        13.0002, 80.2668, true, false, PropertyStatus.APPROVED,
+                        List.of("https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=1200&q=80"));
+                Property apt4 = buildProperty(owner2, categoryRepo.findByNameIgnoreCase("Apartments").orElse(null),
+                        "OMR Navallur Tech-Park 2BHK Rental",
+                        "Semi-furnished 2BHK apartment in a gated community near Siruseri SIPCOT with gym and clubhouse.",
+                        PropertyType.APARTMENT, TransactionType.RENT, new BigDecimal("28000"),
+                        "Tower B, Hiranandani Road, Navallur", "Chennai", "Tamil Nadu", "600130",
+                        2, 2, 1180.0, "Club House,Swimming Pool,Gym,Security,Kids Play Area",
+                        12.8458, 80.2266, true, false, PropertyStatus.APPROVED,
+                        List.of("https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=1200&q=80"));
+                Property apt5 = buildProperty(owner1, categoryRepo.findByNameIgnoreCase("Apartments").orElse(null),
+                        "Mylapore Heritage Courtyard 3BHK",
+                        "Classic luxury apartment near Kapaleeshwarar Temple featuring teak doors, balconies, and solar water heater.",
+                        PropertyType.APARTMENT, TransactionType.BUY, new BigDecimal("16200000"),
+                        "44 Luz Church Road, Mylapore", "Chennai", "Tamil Nadu", "600004",
+                        3, 3, 1890.0, "Vaastu Compliant,Solar Water Heater,Covered Parking,Lift",
+                        13.0368, 80.2676, true, false, PropertyStatus.APPROVED,
+                        List.of("https://images.unsplash.com/photo-1493809842364-78817add7ffb?auto=format&fit=crop&w=1200&q=80"));
+                Property apt6 = buildProperty(owner2, categoryRepo.findByNameIgnoreCase("Apartments").orElse(null),
+                        "Kilpauk Executive 2BHK Service Flat",
+                        "Fully furnished corporate rental apartment close to Kilpauk Metro and hospitals.",
+                        PropertyType.APARTMENT, TransactionType.RENT, new BigDecimal("35000"),
+                        "18 Poonamallee High Road, Kilpauk", "Chennai", "Tamil Nadu", "600010",
+                        2, 2, 1250.0, "Fully Furnished,AC,Metro Access,Power Backup",
+                        13.0818, 80.2406, true, false, PropertyStatus.APPROVED,
+                        List.of("https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=1200&q=80"));
+
+                // --- Additional Houses (to reach 6+ approved) ---
+                Property house3 = buildProperty(owner1, categoryRepo.findByNameIgnoreCase("Houses").orElse(null),
+                        "Madipakkam Duplex Independent House",
+                        "Brand-new 3BHK duplex house with car porch, borewell water, and modular kitchen near Velachery MRTS.",
+                        PropertyType.HOUSE, TransactionType.BUY, new BigDecimal("9800000"),
+                        "9 Ram Nagar South, Madipakkam", "Chennai", "Tamil Nadu", "600091",
+                        3, 3, 2050.0, "Duplex,Covered Car Porch,Borewell,Rainwater Harvesting",
+                        12.9647, 80.1961, true, false, PropertyStatus.APPROVED,
+                        List.of("https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&w=1200&q=80"));
+                Property house4 = buildProperty(owner2, categoryRepo.findByNameIgnoreCase("Houses").orElse(null),
+                        "Porur Lakeview 4BHK Family Residence",
+                        "Spacious two-floor independent family house with backyard garden and inverter backup.",
+                        PropertyType.HOUSE, TransactionType.BUY, new BigDecimal("13500000"),
+                        "31 Lakshmi Nagar, Porur", "Chennai", "Tamil Nadu", "600116",
+                        4, 4, 2750.0, "Garden,Two-Car Parking,Terrace,Vaastu Compliant",
+                        13.0358, 80.1582, true, false, PropertyStatus.APPROVED,
+                        List.of("https://images.unsplash.com/photo-1570129477492-45c003edd2be?auto=format&fit=crop&w=1200&q=80"));
+                Property house5 = buildProperty(owner1, categoryRepo.findByNameIgnoreCase("Houses").orElse(null),
+                        "Chromepet Quiet Lane 2BHK Rental House",
+                        "Well-maintained independent ground-floor house ideal for families near GST Road and MIT.",
+                        PropertyType.HOUSE, TransactionType.RENT, new BigDecimal("22000"),
+                        "16 Radha Nagar Main Road, Chromepet", "Chennai", "Tamil Nadu", "600044",
+                        2, 2, 1320.0, "Independent Gate,24hr Water,Bike & Car Parking",
+                        12.9516, 80.1462, true, false, PropertyStatus.APPROVED,
+                        List.of("https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=1200&q=80"));
+                Property house6 = buildProperty(owner2, categoryRepo.findByNameIgnoreCase("Houses").orElse(null),
+                        "Mogappair West Courtyard Home",
+                        "Modern 3BHK independent house with granite flooring and quick access to Ambattur IT corridor.",
+                        PropertyType.HOUSE, TransactionType.BUY, new BigDecimal("11400000"),
+                        "52 3rd Block, Mogappair West", "Chennai", "Tamil Nadu", "600037",
+                        3, 3, 2240.0, "Granite Flooring,Terrace,Covered Parking,Metro Nearby",
+                        13.0837, 80.1750, true, false, PropertyStatus.APPROVED,
+                        List.of("https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1200&q=80"));
+
+                // --- Additional Villas (to reach 6+ approved) ---
+                Property villa4 = buildProperty(owner1, categoryRepo.findByNameIgnoreCase("Villas").orElse(null),
+                        "ECR Akkarai Beachfront Pool Villa",
+                        "Ultra-luxury 5BHK beach villa with private swimming pool, tropical deck, and home cinema.",
+                        PropertyType.VILLA, TransactionType.BUY, new BigDecimal("42000000"),
+                        "5 Beachfront Enclave, Akkarai, ECR", "Chennai", "Tamil Nadu", "600119",
+                        5, 6, 5200.0, "Private Pool,Beach Access,Home Theater,Smart Home,Lawn",
+                        12.8992, 80.2498, true, false, PropertyStatus.APPROVED,
+                        List.of("https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=80"));
+                Property villa5 = buildProperty(owner2, categoryRepo.findByNameIgnoreCase("Villas").orElse(null),
+                        "OMR Padur Gated Community Villa",
+                        "Contemporary 4BHK villa for rent in a resort-style gated enclave with clubhouse and jogging track.",
+                        PropertyType.VILLA, TransactionType.RENT, new BigDecimal("72000"),
+                        "Villa 24, Emerald Greens, Padur, OMR", "Chennai", "Tamil Nadu", "603103",
+                        4, 4, 3100.0, "Clubhouse,24/7 Security,Private Lawn,AC,Covered Parking",
+                        12.8012, 80.2238, true, false, PropertyStatus.APPROVED,
+                        List.of("https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80"));
+                Property villa6 = buildProperty(owner1, categoryRepo.findByNameIgnoreCase("Villas").orElse(null),
+                        "Boat Club Road Heritage Luxury Villa",
+                        "Prestigious bungalow-style villa in central Chennai featuring landscaped gardens and staff quarters.",
+                        PropertyType.VILLA, TransactionType.BUY, new BigDecimal("68000000"),
+                        "7 Boat Club Avenue, R.A. Puram", "Chennai", "Tamil Nadu", "600028",
+                        5, 5, 5800.0, "Landscaped Garden,Staff Quarters,3-Car Garage,Generator Backup",
+                        13.0213, 80.2535, true, false, PropertyStatus.APPROVED,
+                        List.of("https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1200&q=80"));
+
+                // --- Additional Residential Land (to reach 6+ approved) ---
+                Property land6 = buildProperty(owner2, categoryRepo.findByNameIgnoreCase("Residential Land").orElse(null),
+                        "Siruseri SIPCOT Corner Residential Plot",
+                        "DTCP approved corner plot 800m from Siruseri IT Park with 30ft concrete road and underground cabling.",
+                        PropertyType.RESIDENTIAL_LAND, TransactionType.BUY, new BigDecimal("4900000"),
+                        "Plot 61, Green Meadows, Siruseri", "Chennai", "Tamil Nadu", "603103",
+                        0, 0, 2400.0, "DTCP Approved,Corner Plot,30ft Road,EB Ready",
+                        12.8260, 80.2198, true, false, PropertyStatus.APPROVED,
+                        List.of("https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1200&q=80"));
+                Property land7 = buildProperty(owner1, categoryRepo.findByNameIgnoreCase("Residential Land").orElse(null),
+                        "Pallavaram Hill-View Patta Land Parcel",
+                        "Clear-title residential plot close to Chennai Airport and GST Road, ideal for villa or duplex build.",
+                        PropertyType.RESIDENTIAL_LAND, TransactionType.BUY, new BigDecimal("6400000"),
+                        "Plot 11, Zamin Pallavaram", "Chennai", "Tamil Nadu", "600043",
+                        0, 0, 2600.0, "CMDA Approved,Airport Nearby,Clear Patta,Sweet Water",
+                        12.9675, 80.1491, true, false, PropertyStatus.APPROVED,
+                        List.of("https://images.unsplash.com/photo-1513584684374-8bab748fbf90?auto=format&fit=crop&w=1200&q=80"));
+
+                // --- Additional Commercial Buildings (to reach 6+ approved) ---
+                Property comm3 = buildProperty(owner1, categoryRepo.findByNameIgnoreCase("Commercial Buildings").orElse(null),
+                        "OMR Perungudi IT Commercial Complex",
+                        "Five-story glass commercial building for outright sale with 40-car stilt/basement parking and STP.",
+                        PropertyType.COMMERCIAL_BUILDING, TransactionType.BUY, new BigDecimal("85000000"),
+                        "205 Rajiv Gandhi Salai, Perungudi", "Chennai", "Tamil Nadu", "600096",
+                        0, 12, 18500.0, "40-Car Parking,100% DG Backup,Dual Lifts,Fire NOC",
+                        12.9654, 80.2461, true, false, PropertyStatus.APPROVED,
+                        List.of("https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1200&q=80"));
+                Property comm4 = buildProperty(owner2, categoryRepo.findByNameIgnoreCase("Commercial Buildings").orElse(null),
+                        "Anna Salai Corporate Business Center",
+                        "Full commercial building available for corporate lease near Thousand Lights Metro Station.",
+                        PropertyType.COMMERCIAL_BUILDING, TransactionType.RENT, new BigDecimal("480000"),
+                        "745 Anna Salai (Mount Road)", "Chennai", "Tamil Nadu", "600002",
+                        0, 10, 12800.0, "Metro Station 200m,Central AC,Passenger Lift,Reception",
+                        13.0609, 80.2562, true, false, PropertyStatus.APPROVED,
+                        List.of("https://images.unsplash.com/photo-1577495508048-b635879837f1?auto=format&fit=crop&w=1200&q=80"));
+                Property comm5 = buildProperty(owner1, categoryRepo.findByNameIgnoreCase("Commercial Buildings").orElse(null),
+                        "Ambattur Industrial & Logistics Hub",
+                        "Three-story commercial-cum-warehouse building with heavy-vehicle loading bay and 150 kVA power.",
+                        PropertyType.COMMERCIAL_BUILDING, TransactionType.BUY, new BigDecimal("52000000"),
+                        "Plot C-14, Ambattur Industrial Estate", "Chennai", "Tamil Nadu", "600058",
+                        0, 8, 16000.0, "Loading Dock,150kVA Power,Freight Lift,CCTV",
+                        13.0982, 80.1612, true, false, PropertyStatus.APPROVED,
+                        List.of("https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1200&q=80"));
+                Property comm6 = buildProperty(owner2, categoryRepo.findByNameIgnoreCase("Commercial Buildings").orElse(null),
+                        "Adyar Landmark Commercial Annex",
+                        "Boutique three-level commercial building for rent, ideal for diagnostic center, bank, or academy.",
+                        PropertyType.COMMERCIAL_BUILDING, TransactionType.RENT, new BigDecimal("310000"),
+                        "88 Sardar Patel Road, Adyar", "Chennai", "Tamil Nadu", "600020",
+                        0, 6, 8200.0, "Main Road Frontage,Lift,Backup Power,Parking",
+                        13.0068, 80.2518, true, false, PropertyStatus.APPROVED,
+                        List.of("https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=80"));
+
+                // --- Additional Shops (to reach 6+ approved) ---
+                Property shop3 = buildProperty(owner1, categoryRepo.findByNameIgnoreCase("Shops").orElse(null),
+                        "T. Nagar Pondy Bazaar Corner Showroom",
+                        "Prime retail shop for rent in Chennai's busiest shopping district with wide glass display.",
+                        PropertyType.SHOP, TransactionType.RENT, new BigDecimal("95000"),
+                        "33 Sir Thyagaraya Road, T. Nagar", "Chennai", "Tamil Nadu", "600017",
+                        0, 1, 1150.0, "High Footfall,Glass Frontage,AC Installed,Storage Loft",
+                        13.0405, 80.2337, true, false, PropertyStatus.APPROVED,
+                        List.of("https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1200&q=80"));
+                Property shop4 = buildProperty(owner2, categoryRepo.findByNameIgnoreCase("Shops").orElse(null),
+                        "Anna Nagar 2nd Avenue Brand Retail Unit",
+                        "Ground-floor commercial shop for sale with assured rental yield and visitor parking.",
+                        PropertyType.SHOP, TransactionType.BUY, new BigDecimal("14200000"),
+                        "118 2nd Avenue, Anna Nagar", "Chennai", "Tamil Nadu", "600040",
+                        0, 1, 1300.0, "Main Avenue Frontage,3-Phase EB,Parking,Washroom",
+                        13.0846, 80.2179, true, false, PropertyStatus.APPROVED,
+                        List.of("https://images.unsplash.com/photo-1555529669-e69e7aa0ba9a?auto=format&fit=crop&w=1200&q=80"));
+                Property shop5 = buildProperty(owner1, categoryRepo.findByNameIgnoreCase("Shops").orElse(null),
+                        "Velachery 100-Feet Road Cafe & Retail Space",
+                        "Street-facing retail shop for rent suitable for cafe, pharmacy, or electronics showroom.",
+                        PropertyType.SHOP, TransactionType.RENT, new BigDecimal("62000"),
+                        "210 100 Feet Bypass Road, Velachery", "Chennai", "Tamil Nadu", "600042",
+                        0, 2, 1550.0, "Water & Exhaust Provision,Parking,Corner Visibility",
+                        12.9784, 80.2209, true, false, PropertyStatus.APPROVED,
+                        List.of("https://images.unsplash.com/photo-1528698827591-e19ccd7bc23d?auto=format&fit=crop&w=1200&q=80"));
+                Property shop6 = buildProperty(owner2, categoryRepo.findByNameIgnoreCase("Shops").orElse(null),
+                        "OMR Thoraipakkam IT Hub Retail Shop",
+                        "Modern retail store unit for sale inside commercial arcade serving 25,000+ IT professionals.",
+                        PropertyType.SHOP, TransactionType.BUY, new BigDecimal("9600000"),
+                        "Shop G-04, OMR Plaza, Thoraipakkam", "Chennai", "Tamil Nadu", "600097",
+                        0, 1, 980.0, "Security,Visitor Parking,Food-Grade Exhaust,Backup Power",
+                        12.9389, 80.2335, true, false, PropertyStatus.APPROVED,
+                        List.of("https://images.unsplash.com/photo-1567401893414-76b7b1e5a7a5?auto=format&fit=crop&w=1200&q=80"));
+
+                // --- Additional Office Spaces (to reach 6+ approved) ---
+                Property off4 = buildProperty(owner1, categoryRepo.findByNameIgnoreCase("Office Spaces").orElse(null),
+                        "Nungambakkam Boutique Executive Office",
+                        "Plug-and-play 25-seater corporate office for rent with MD cabin, pantry, and boardroom.",
+                        PropertyType.OFFICE_SPACE, TransactionType.RENT, new BigDecimal("115000"),
+                        "42 Khader Nawaz Khan Road, Nungambakkam", "Chennai", "Tamil Nadu", "600006",
+                        0, 2, 2200.0, "Plug & Play,MD Cabin,Boardroom,Fiber Internet,Parking",
+                        13.0616, 80.2518, true, false, PropertyStatus.APPROVED,
+                        List.of("https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=80"));
+                Property off5 = buildProperty(owner2, categoryRepo.findByNameIgnoreCase("Office Spaces").orElse(null),
+                        "DLF Porur IT SEZ Floor Plate",
+                        "Large warm-shell office floor for lease in Porur IT corridor with biometric access and cafeteria.",
+                        PropertyType.OFFICE_SPACE, TransactionType.RENT, new BigDecimal("260000"),
+                        "Block 4, Mount Poonamallee Road, Porur", "Chennai", "Tamil Nadu", "600089",
+                        0, 5, 6200.0, "IT Park,Biometric Access,Cafeteria,Central Chiller AC",
+                        13.0285, 80.1745, true, false, PropertyStatus.APPROVED,
+                        List.of("https://images.unsplash.com/photo-1497215842964-222b430dc094?auto=format&fit=crop&w=1200&q=80"));
+                Property off6 = buildProperty(owner1, categoryRepo.findByNameIgnoreCase("Office Spaces").orElse(null),
+                        "Alwarpet Freehold Corporate Office Suite",
+                        "Self-contained luxury office suite for sale in Alwarpet with 4 cabins, reception, and 3 car parks.",
+                        PropertyType.OFFICE_SPACE, TransactionType.BUY, new BigDecimal("21500000"),
+                        "15 TTK Road, Alwarpet", "Chennai", "Tamil Nadu", "600018",
+                        0, 3, 2900.0, "Freehold Title,4 Cabins,Reception,3 Car Parks,Lift",
+                        13.0338, 80.2544, true, false, PropertyStatus.APPROVED,
+                        List.of("https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=1200&q=80"));
+
                 List<Property> savedProps = propertyRepo.saveAll(List.of(
                         p1, p2, p3, p4, p5, p6, p7, p8,
                         ch1, ch2, ch3, ch4, ch5, ch6,
-                        catAptBuy, catHouseRent, catLandRent, catCommRent, catShopBuy, catOfficeBuy
+                        catAptBuy, catHouseRent, catLandRent, catCommRent, catShopBuy, catOfficeBuy,
+                        apt3, apt4, apt5, apt6,
+                        house3, house4, house5, house6,
+                        villa4, villa5, villa6,
+                        land6, land7,
+                        comm3, comm4, comm5, comm6,
+                        shop3, shop4, shop5, shop6,
+                        off4, off5, off6
                 ));
 
                 Enquiry e1 = new Enquiry();
