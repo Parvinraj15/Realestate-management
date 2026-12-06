@@ -1,6 +1,7 @@
 import React, { useContext, useEffect, useState } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
 import { AuthContext } from '../context/AuthContext';
+import { CompareContext } from '../context/CompareContext';
 import ShareButton from './ShareButton';
 import BrandLogo from './BrandLogo';
 
@@ -14,6 +15,7 @@ const THEMES = [
 
 const Navbar = () => {
   const { user, logout } = useContext(AuthContext);
+  const { compareList } = useContext(CompareContext);
   const navigate = useNavigate();
   const [theme, setTheme] = useState(() => localStorage.getItem('crest_theme') || 'navy-gold');
 
@@ -72,6 +74,14 @@ const Navbar = () => {
               <li className="nav-item">
                 <NavLink className="nav-link crest-nav-link" to="/rent">
                   Rent
+                </NavLink>
+              </li>
+              <li className="nav-item">
+                <NavLink className="nav-link crest-nav-link d-flex align-items-center gap-1" to="/compare">
+                  <span>Compare</span>
+                  {compareList.length > 0 && (
+                    <span className="badge bg-gold text-dark rounded-pill">{compareList.length}</span>
+                  )}
                 </NavLink>
               </li>
               <li className="nav-item">

@@ -2,8 +2,12 @@ package com.example.realestatebackend.controller;
 
 import com.example.realestatebackend.dto.PropertyRequest;
 import com.example.realestatebackend.dto.PropertyResponse;
+import com.example.realestatebackend.model.Property;
+import com.example.realestatebackend.service.PdfReportService;
 import com.example.realestatebackend.service.PropertyService;
 import jakarta.validation.Valid;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.Authentication;
@@ -19,9 +23,11 @@ import java.util.Map;
 public class PropertyController {
 
     private final PropertyService propertyService;
+    private final PdfReportService pdfReportService;
 
-    public PropertyController(PropertyService propertyService) {
+    public PropertyController(PropertyService propertyService, PdfReportService pdfReportService) {
         this.propertyService = propertyService;
+        this.pdfReportService = pdfReportService;
     }
 
     @PostMapping
@@ -80,6 +86,16 @@ public class PropertyController {
     public ResponseEntity<PropertyResponse> getById(@PathVariable Long id, Authentication authentication) {
         String username = authentication != null ? authentication.getName() : null;
         return ResponseEntity.ok(propertyService.getById(id, username));
+    }
+
+    @GetMapping("/{id}/brochure")
+    public ResponseEntity<byte[]> downloadBrochure(@PathVariable Long id) {
+        Property property = propertyService.findEntity(id);
+        PdfReportService.GeneratedPdf pdf = pdfReportService.createPropertyBrochurePdf(property);
+        return ResponseEntity.ok()
+                .contentType(MediaType.APPLICATION_PDF)
+                .header(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=\"property-" + id + "-brochure.pdf\"")
+                .body(pdf.bytes());
     }
 
     @PutMapping("/{id}")

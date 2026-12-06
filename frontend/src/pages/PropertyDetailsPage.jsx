@@ -4,6 +4,7 @@ import api, { BACKEND_BASE_URL, formatCurrency, resolveImageUrl } from '../api/a
 import { AuthContext } from '../context/AuthContext';
 import GoogleMapView from '../components/GoogleMapView';
 import ShareButton from '../components/ShareButton';
+import EmiCalculator from '../components/EmiCalculator';
 
 const PropertyDetailsPage = () => {
   const { id } = useParams();
@@ -186,6 +187,15 @@ const PropertyDetailsPage = () => {
             {formatCurrency(property.price, property.transactionType)}
           </div>
           <div className="d-flex flex-wrap justify-content-md-end gap-2 mt-2">
+            <a
+              href={`${BACKEND_BASE_URL}/api/properties/${property.id}/brochure`}
+              target="_blank"
+              rel="noreferrer"
+              className="btn btn-gold btn-sm"
+            >
+              <i className="bi bi-file-earmark-pdf-fill me-1" aria-hidden="true" />
+              Brochure PDF
+            </a>
             <button
               type="button"
               className={`btn btn-sm ${isFav ? 'btn-danger' : 'btn-outline-navy'}`}
@@ -193,7 +203,7 @@ const PropertyDetailsPage = () => {
               aria-pressed={isFav}
             >
               <i className={`bi ${isFav ? 'bi-heart-fill' : 'bi-heart'} me-1`} aria-hidden="true" />
-              {isFav ? 'Saved in Favourites' : 'Save to Favourites'}
+              {isFav ? 'Saved' : 'Save'}
             </button>
             <ShareButton
               compact
@@ -291,6 +301,9 @@ const PropertyDetailsPage = () => {
               </>
             )}
           </div>
+
+          {/* EMI / Cost Calculator */}
+          <EmiCalculator propertyPrice={property.price} transactionType={property.transactionType} />
 
           {/* Google Maps Section */}
           <div className="mb-4">

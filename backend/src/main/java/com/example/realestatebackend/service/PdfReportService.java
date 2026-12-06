@@ -3,6 +3,7 @@ package com.example.realestatebackend.service;
 import com.example.realestatebackend.dto.ContactRequest;
 import com.example.realestatebackend.model.Appointment;
 import com.example.realestatebackend.model.Enquiry;
+import com.example.realestatebackend.model.Property;
 import com.lowagie.text.*;
 import com.lowagie.text.pdf.PdfPCell;
 import com.lowagie.text.pdf.PdfPTable;
@@ -83,6 +84,27 @@ public class PdfReportService {
         rows.put("Status", a.getStatus().name());
         rows.put("Booked At", TS_FORMAT.format(a.getCreatedAt()));
         return generateAndSave("appointment-" + a.getId(), "Property Visit Booking Summary", rows);
+    }
+
+    public GeneratedPdf createPropertyBrochurePdf(Property p) {
+        Map<String, String> rows = new LinkedHashMap<>();
+        rows.put("Property ID", "#" + p.getId());
+        rows.put("Title", p.getTitle());
+        rows.put("Category", p.getPropertyType().getDisplayName());
+        rows.put("Listing Type", p.getTransactionType().name());
+        rows.put("Price", "Rs. " + p.getPrice() + (p.getTransactionType().name().equals("RENT") ? " / month" : ""));
+        rows.put("Address", p.getAddress() + ", " + p.getCity() + ", " + p.getState() + " - " + p.getPinCode());
+        rows.put("Bedrooms / Baths", (p.getBedrooms() != null ? p.getBedrooms() : 0) + " Beds / " + (p.getBathrooms() != null ? p.getBathrooms() : 0) + " Baths");
+        rows.put("Area", (p.getAreaSqft() != null ? p.getAreaSqft() : 0) + " Sq. Ft.");
+        rows.put("Amenities", p.getAmenities() != null && !p.getAmenities().isBlank() ? p.getAmenities() : "Standard");
+        rows.put("Description", p.getDescription() != null ? p.getDescription() : "");
+        if (p.getLatitude() != null && p.getLongitude() != null) {
+            rows.put("Google Maps", "https://www.google.com/maps/search/?api=1&query=" + p.getLatitude() + "," + p.getLongitude());
+        }
+        rows.put("Owner / Agent", p.getOwner().getFullName());
+        rows.put("Contact Email", p.getOwner().getEmail());
+        rows.put("Contact Phone", p.getOwner().getPhone() != null ? p.getOwner().getPhone() : "+91 9025084941");
+        return generateAndSave("brochure-property-" + p.getId(), "Official Property & Land Brochure", rows);
     }
 
     public Path resolvePdfPath(String filename) {

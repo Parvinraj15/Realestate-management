@@ -1,15 +1,18 @@
 import React, { useContext, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { AuthContext } from '../context/AuthContext';
+import { CompareContext } from '../context/CompareContext';
 import { formatCurrency, resolveImageUrl } from '../api/axiosInstance';
 import ShareButton from './ShareButton';
 
 const PropertyCard = ({ property, onFavouriteChange, onVirtualVisit }) => {
   const { user, favouriteIds, toggleFavourite } = useContext(AuthContext);
+  const { isInCompare, toggleCompare } = useContext(CompareContext);
   const navigate = useNavigate();
   const [busy, setBusy] = useState(false);
 
   const isFav = favouriteIds.has(property.id);
+  const compared = isInCompare(property.id);
   const coverImage = resolveImageUrl(property.images?.[0]?.imageUrl);
 
   const handleToggleFav = async (e) => {
@@ -119,7 +122,21 @@ const PropertyCard = ({ property, onFavouriteChange, onVirtualVisit }) => {
             onClick={handleVirtualVisit}
           >
             <i className="bi bi-compass-fill text-gold me-1" aria-hidden="true" />
-            Visit &amp; Navigate
+            Visit
+          </button>
+          <button
+            type="button"
+            className={`btn btn-sm ${compared ? 'btn-navy text-gold' : 'btn-outline-navy'}`}
+            onClick={(e) => {
+              e.preventDefault();
+              e.stopPropagation();
+              toggleCompare(property);
+            }}
+            aria-pressed={compared}
+            title="Compare up to 3 properties"
+          >
+            <i className="bi bi-columns-gap me-1" aria-hidden="true" />
+            {compared ? 'Added' : 'Compare'}
           </button>
           <ShareButton
             compact
